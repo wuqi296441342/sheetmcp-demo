@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SheetMCP · 任意表格一键变 MCP 工具</title>
+<style>
+body{max-width:780px;margin:48px auto;padding:0 24px;font:16px/1.8 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#1f2328}
+h1{font-size:28px;margin-bottom:6px}h2{font-size:19px;margin-top:30px}
+a{color:#0969da}code,pre{background:#f6f8fa;border-radius:4px}code{padding:2px 5px}
+pre{padding:14px 16px;overflow:auto;font-size:13px;line-height:1.5}li{margin:6px 0}
+.muted{color:#57606a}
+</style>
+</head>
+<body>
+<h1>SheetMCP</h1>
+<p class="muted">把任意 CSV / JSON / JSONL 一键变成 4 个 MCP 工具 + 3 个 HTTP 接口。零依赖、单文件、数据全在本机。</p>
+
+<h2>三步上手</h2>
+<pre>python sheet_mcp.py init --file 你的表.csv --name mydata
+python sheet_mcp.py info
+python sheet_mcp.py mcp</pre>
+
+<h2>4 个 MCP 工具</h2>
+<ul>
+<li><code>search_rows</code> — 按关键词查行</li>
+<li><code>list_columns</code> — 查看列名与类型</li>
+<li><code>row_detail</code> — 看单行详情</li>
+<li><code>dataset_stats</code> — 字段统计</li>
+</ul>
+
+<h2>HTTP API</h2>
+<pre>python sheet_mcp.py serve --port 8766
+# /v1/health · /v1/schema · /v1/rows</pre>
+
+<h2>实测</h2>
+<p>用真实 1,520 行 / 17 列招聘数据表跑过 18 项端到端测试：自动识别列、关键词搜索、统计、免费 100 行上限、Pro 码签发与校验、伪造与过期码拒收、MCP initialize + 4 工具真实调用、HTTP 接口全部通过。</p>
+
+<h2>定价</h2>
+<ul>
+<li><strong>免费版 ¥0</strong> — 每次最多 100 行</li>
+<li><strong>Pro 买断 ¥99</strong> — 无限行授权码 + 后续小版本免费</li>
+<li><strong>定制 ¥499</strong> — 接入自有数据源与部署</li>
+</ul>
+<p>国内走爱发电（微信 / 支付宝），付款后自动发送 Pro 授权码。</p>
+</body></html>
